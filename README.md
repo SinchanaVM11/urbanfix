@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UrbanFix AI 🚀
 
-## Getting Started
+A production-ready, AI-powered smart-city web platform to solve real-world civic problems in real time.
 
-First, run the development server:
+## 🌟 Features
+- **AI-Powered Reporting:** Upload an image, and AI detects the issue type, urgency, and exact GPS coordinates.
+- **Real-Time Live Map:** An interactive Map tracking high, medium, and low urgency issues across the city.
+- **Smart Dashboard:** Live tracking analytics, resolution charts, and total heatmaps.
+- **Community Voting:** Vote on civic issues. 1 Vote = 1 User verification to prevent spam.
+- **Real Authentication System:** JWT & OTP Email verification based auth with Bcrypt.
+- **Admin Panel:** Fast ticketing flow for Authorities (Pending -> In Progress -> Resolved).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🛠 Tech Stack
+- **Frontend:** Next.js 15 (App Router), React, Tailwind CSS v4, Framer Motion
+- **Backend:** Next.js Server Actions (Node.js), JWT, Nodemailer
+- **Database:** MongoDB Atlas (Mongoose)
+- **Media Uploads:** Cloudinary
+- **Deployment:** Vercel
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 💻 Local Setup Instructions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Clone the repository**
+   ```bash
+   git clone <YOUR_GITHUB_REPO_URL>
+   cd urbanfix
+   ```
 
-## Learn More
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Environment Variables**
+   Copy `.env.example` to `.env.local` and fill in your keys.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Run the Development Server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🚀 Deployment Guide (Vercel + MongoDB Atlas)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. Database Setup (MongoDB Atlas)
+1. Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register).
+2. Create a Free Cluster.
+3. Under **Database Access**, create a user and password.
+4. Under **Network Access**, allow access from anywhere `0.0.0.0/0`.
+5. Get your connection string: `mongodb+srv://<username>:<password>@cluster0...`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Image Uploads (Cloudinary)
+1. Go to [Cloudinary](https://cloudinary.com/).
+2. Get your `Cloud Name`, `API Key`, and `API Secret`.
+3. Add them to your environment variables.
+
+### 3. Deploy to Vercel
+1. Push your code to GitHub:
+   ```bash
+   git add .
+   git commit -m "Ready for production"
+   git push -u origin main
+   ```
+2. Go to [Vercel](https://vercel.com/new).
+3. Import your GitHub repository.
+4. **Crucial:** Add all variables from `.env.example` into the Vercel Environment Variables section!
+5. Click **Deploy**.
+
+---
+
+## 🛡 Anti-Spam & Real User Features Implemented
+- **Email Verification:** Users must verify their email with an OTP/Link before logging in.
+- **Duplicate Vote Prevention:** Managed natively via MongoDB compound unique index `({ userId, issueId })`.
+- **JWT HTTP-Only Cookies:** Prevents XSS attacks and secures session tokens.
+
+*Note: For ReCAPTCHA and Socket.io scaling, add the respective provider keys and a custom Node.js websocket server on Render.*

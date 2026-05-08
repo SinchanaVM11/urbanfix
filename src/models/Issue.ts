@@ -11,6 +11,7 @@ export interface IIssue extends Document {
   longitude: number;
   imageUrl?: string;
   votes: number;
+  userId?: mongoose.Types.ObjectId; // Make it optional for backwards compatibility with current mock data, but required in prod
   createdAt: Date;
 }
 
@@ -25,6 +26,7 @@ const IssueSchema: Schema = new Schema({
   longitude: { type: Number, required: true },
   imageUrl: { type: String },
   votes: { type: Number, default: 0 },
+  userId: { type: Schema.Types.ObjectId, ref: 'User' },
   createdAt: { type: Date, default: Date.now },
 });
 
