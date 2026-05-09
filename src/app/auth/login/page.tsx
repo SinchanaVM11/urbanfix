@@ -21,6 +21,8 @@ export default function LoginPage() {
       const res = await loginUser({ email, password });
       if (res.success) {
         router.push("/dashboard");
+      } else if (res.unverified) {
+        router.push(`/auth/verify?email=${encodeURIComponent(email)}`);
       } else {
         setError(res.error || "Login failed");
       }
@@ -75,7 +77,7 @@ export default function LoginPage() {
               <input type="checkbox" className="rounded bg-black border-white/20 accent-teal-500" />
               Remember me
             </label>
-            <a href="#" className="text-teal-400 hover:text-teal-300">Forgot Password?</a>
+            <Link href="/auth/forgot-password" className="text-teal-400 hover:text-teal-300">Forgot Password?</Link>
           </div>
 
           <button 

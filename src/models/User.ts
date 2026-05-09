@@ -6,7 +6,10 @@ export interface IUser extends Document {
   password?: string;
   role: string;
   isVerified: boolean;
-  verificationToken?: string;
+  otp?: string;
+  otpExpiry?: Date;
+  resetPasswordToken?: string;
+  resetPasswordExpiry?: Date;
   reputationPoints: number;
   createdAt: Date;
 }
@@ -17,7 +20,10 @@ const UserSchema: Schema = new Schema({
   password: { type: String }, // optional if using OAuth later, required for credentials
   role: { type: String, default: 'User', enum: ['User', 'Admin', 'Authority'] },
   isVerified: { type: Boolean, default: false },
-  verificationToken: { type: String },
+  otp: { type: String },
+  otpExpiry: { type: Date },
+  resetPasswordToken: { type: String },
+  resetPasswordExpiry: { type: Date },
   reputationPoints: { type: Number, default: 0 },
   createdAt: { type: Date, default: Date.now },
 });

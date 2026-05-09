@@ -21,8 +21,7 @@ export default function RegisterPage() {
     startTransition(async () => {
       const res = await registerUser({ name, email, password });
       if (res.success) {
-        // Redirect to login (or dashboard directly since we auto-verify MVP)
-        router.push("/auth/login");
+        router.push(`/auth/verify?email=${encodeURIComponent(email)}`);
       } else {
         setError(res.error || "Registration failed");
       }
