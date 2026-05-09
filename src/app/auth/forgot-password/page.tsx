@@ -19,7 +19,7 @@ export default function ForgotPasswordPage() {
     startTransition(async () => {
       const res = await forgotPassword(email);
       if (res.success) {
-        setSuccessMsg(res.message);
+        setSuccessMsg(res.message || "Success");
       } else {
         setError(res.error || "Failed to send reset link");
       }

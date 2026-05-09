@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import { Menu, X, MapPin, AlertTriangle, PieChart, Shield, User, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logoutUser } from "@/app/actions/authActions";
-import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { name: "Report Issue", href: "/report", icon: AlertTriangle },
