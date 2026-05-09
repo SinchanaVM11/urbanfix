@@ -149,7 +149,7 @@ export async function loginUser(data: any) {
     const cookieStore = await cookies();
     cookieStore.set('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', maxAge: 604800 });
 
-    return { success: true, user: { id: user._id, name: user.name, role: user.role } };
+    return { success: true, user: { id: user._id.toString(), name: user.name, role: user.role } };
   } catch (error: any) {
     return { success: false, error: error.message };
   }
