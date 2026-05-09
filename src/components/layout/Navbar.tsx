@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Menu, X, MapPin, AlertTriangle, PieChart, Shield, User } from "lucide-react";
+import { Menu, X, MapPin, AlertTriangle, PieChart, Shield, User, LogOut } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { logoutUser } from "@/app/actions/authActions";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -13,9 +16,19 @@ const NAV_LINKS = [
   { name: "Admin", href: "/admin", icon: Shield },
 ];
 
-export default function Navbar() {
+export default function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    startTransition(async () => {
+      await logoutUser();
+      router.refresh();
+      router.push("/");
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,12 +82,25 @@ export default function Navbar() {
 
           {/* User Actions */}
           <div className="hidden md:flex items-center gap-3">
-            <Link href="/auth/login" className="px-5 py-2 text-sm font-medium text-white hover:text-teal-300 transition-colors">
-              Sign In
-            </Link>
-            <Link href="/auth/register" className="px-5 py-2 text-sm font-medium text-black bg-white hover:bg-gray-200 rounded-full transition-all shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)]">
-              Get Started
-            </Link>
+            {isLoggedIn ? (
+              <button 
+                onClick={handleLogout}
+                disabled={isPending}
+                className="px-5 py-2 text-sm font-medium text-white hover:text-red-400 transition-colors flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </button>
+            ) : (
+              <>
+                <Link href="/auth/login" className="px-5 py-2 text-sm font-medium text-white hover:text-teal-300 transition-colors">
+                  Sign In
+                </Link>
+                <Link href="/auth/register" className="px-5 py-2 text-sm font-medium text-black bg-white hover:bg-gray-200 rounded-full transition-all shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)]">
+                  Get Started
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile Toggle */}
@@ -109,14 +135,24 @@ export default function Navbar() {
               );
             })}
             <div className="h-px w-full bg-white/10 my-2" />
-            <Link 
-              href="/auth/login"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 p-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white"
-            >
-              <User className="w-5 h-5 text-violet-400" />
-              Sign In
-            </Link>
+            {isLoggedIn ? (
+              <button 
+                onClick={() => { setIsOpen(false); handleLogout(); }}
+                className="flex items-center gap-3 p-3 rounded-xl text-red-400 hover:bg-white/10 w-full text-left"
+              >
+                <LogOut className="w-5 h-5" />
+                Sign Out
+              </button>
+            ) : (
+              <Link 
+                href="/auth/login"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 p-3 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white"
+              >
+                <User className="w-5 h-5 text-violet-400" />
+                Sign In
+              </Link>
+            )}
           </motion.div>
         )}
       </div>

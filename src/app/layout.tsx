@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { MessageCircle } from "lucide-react";
+import { cookies } from "next/headers";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 
@@ -11,15 +12,19 @@ export const metadata: Metadata = {
   description: "AI-powered platform helping citizens report and solve real-time city problems.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token");
+  const isLoggedIn = !!token;
+
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} antialiased min-h-screen flex flex-col`}>
-        <Navbar />
+        <Navbar isLoggedIn={isLoggedIn} />
         <main className="flex-1 relative z-10">
           {children}
         </main>
